@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Videoke Player — ChaTin Karaoke</title>
+  <meta name="description" content="ChaTin Karaoke Videoke Player demo — countdown, lyrics highlighting, romanization toggles and scoring demo." />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="theme-dark player-page">
+  <header class="site-header small">
+    <div class="container header-grid">
+      <a class="brand" href="index.html">
+        <img src="assets/img/logo.svg" alt="ChaTin Karaoke logo" class="logo" />
+        <div class="brand-text">
+          <h1>ChaTin Karaoke</h1>
+        </div>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="songs.html">Browse Songs</a>
+        <a href="playlists.html">Playlists</a>
+      </nav>
+      <div class="header-actions">
+        <button id="btn-open-queue-header" class="btn">Queue</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container player-grid">
+    <aside class="player-side">
+      <div class="panel meta">
+        <h3 id="song-title">Demo Song</h3>
+        <p id="song-artist">Artist • <span id="song-language">Language</span></p>
+        <div class="player-controls">
+          <button id="btn-load-sample" class="btn">Load Sample</button>
+          <button id="btn-countdown" class="btn accent">Start Countdown</button>
+          <button id="btn-play" class="btn">Play</button>
+          <button id="btn-pause" class="btn">Pause</button>
+        </div>
+
+        <div class="toggles">
+          <label><input type="checkbox" id="toggle-roman" /> Show Romanization</label>
+          <label><input type="checkbox" id="toggle-translation" /> Show Translation</label>
+          <label><input type="checkbox" id="toggle-pinyin" /> Pinyin (CN)</label>
+        </div>
+
+        <div class="player-queue">
+          <h4>Queue</h4>
+          <ul id="mini-queue"></ul>
+        </div>
+
+        <div class="score-demo">
+          <h4>Scoring</h4>
+          <div id="score-box" class="score-box">—</div>
+          <button id="btn-generate-score" class="btn tiny">Generate Score (Demo)</button>
+        </div>
+      </div>
+    </aside>
+
+    <section class="player-main">
+      <div class="videoke-stage">
+        <div class="video-placeholder">
+          <div class="stage-overlay">Videoke Mode (Demo)</div>
+        </div>
+        <div class="lyrics-panel" id="lyrics-panel" role="log" aria-live="polite">
+          <div id="lyrics-content" class="lyrics-content"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer small">
+    <div class="container footer-grid">
+      <div>
+        <h4>ChaTin Karaoke</h4>
+      </div>
+      <div>
+        <h5>Support</h5>
+        <ul>
+          <li><a href="language-support.html">Language Support</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Legal</h5>
+        <p><a href="terms-privacy.html#disclaimer">Legal Disclaimer</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/player.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

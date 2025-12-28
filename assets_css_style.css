@@ -1,0 +1,112 @@
+/* ChaTin Karaoke — Neon Lounge theme (responsive) */
+/* Color palette: purple (#9b59ff), cyan (#00e5ff), pink (#ff49b3), dark bg */
+
+:root{
+  --bg:#0c0b12;
+  --panel:#111018;
+  --muted:#9aa0a6;
+  --accent1:#9b59ff;
+  --accent2:#00e5ff;
+  --accent3:#ff49b3;
+  --glass: rgba(255,255,255,0.03);
+  --text:#e7eef6;
+  --max-width:1100px;
+  --radius:12px;
+  --neon: 0 0 10px rgba(155,89,255,0.45), 0 0 30px rgba(0,229,255,0.08);
+  --transition: 200ms ease;
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:linear-gradient(180deg,var(--bg),#07060a 80%);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.4;
+  padding-bottom:60px;
+}
+
+.container{max-width:var(--max-width);margin:0 auto;padding:20px;}
+
+.site-header{
+  position:sticky;top:0;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+  border-bottom:1px solid rgba(255,255,255,0.03);backdrop-filter: blur(6px);
+}
+.header-grid{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center}
+.site-header.small .header-grid{grid-template-columns: auto 1fr auto;}
+.brand{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit}
+.logo{width:56px;height:auto}
+.brand-text h1{font-size:18px;margin:0}
+.tag{margin:0;color:var(--muted);font-size:13px}
+.main-nav a{margin:0 12px;color:var(--muted);text-decoration:none}
+.header-actions{display:flex;gap:8px;align-items:center}
+
+.btn{background:var(--glass);border:1px solid rgba(255,255,255,0.03);padding:8px 12px;border-radius:8px;color:var(--text);cursor:pointer}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--neon)}
+.btn.accent{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#071022;border:none}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06)}
+.btn.subtle{background:transparent;border:1px dashed rgba(255,255,255,0.03)}
+
+.hero{padding:40px 0}
+.neon-hero{background:linear-gradient(135deg, rgba(155,89,255,0.06), rgba(0,229,255,0.02));border-radius:16px;margin:18px 0;padding:26px}
+.hero-grid{display:grid;grid-template-columns:1fr 380px;gap:24px;align-items:center}
+.hero-left .neon-title{font-size:36px;margin:0 0 8px;color:var(--accent2);text-shadow:0 0 12px rgba(0,229,255,0.08)}
+.hero-sub{color:var(--muted);margin-bottom:16px}
+.hero-ctas .btn.big{font-size:16px;padding:14px 20px;border-radius:12px}
+.neon-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+.mini-player.demo{margin-top:12px}
+
+.showcase-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:10px}
+.tile{display:flex;gap:12px;align-items:center;padding:12px;background:var(--panel);border-radius:10px;text-decoration:none;color:inherit;border:1px solid rgba(255,255,255,0.02)}
+.tile-emoji{font-size:26px}
+.tile-meta h4{margin:0 0 4px;font-size:16px;color:var(--accent1)}
+.tile-meta p{margin:0;color:var(--muted);font-size:13px}
+
+.showcase, .features, .callout{margin:28px 0}
+.feature-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;list-style:none;padding:0;margin:0}
+
+.library-grid{display:grid;grid-template-columns:280px 1fr;gap:18px}
+.sidebar .panel{background:var(--panel);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+.sidebar input[type=search], .sidebar select, .panel input, .panel textarea{width:100%;padding:8px;margin:6px 0;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--text)}
+.lang-shortcuts{display:flex;flex-wrap:wrap;gap:8px}
+.lang-shortcuts a{padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.02);text-decoration:none;color:var(--muted);font-size:13px}
+
+.library-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}
+.song-card{background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.02)}
+.song-card h4{margin:0 0 8px;font-size:16px}
+.song-meta{color:var(--muted);font-size:13px;margin-bottom:8px}
+.song-actions{display:flex;gap:8px;align-items:center}
+
+.pagination{display:flex;gap:8px;padding:12px;justify-content:center}
+
+.panel.slide-panel{position:fixed;right:18px;bottom:18px;width:320px;z-index:80}
+.slide-panel.hidden{display:none}
+
+.site-footer{margin-top:40px;padding:20px;background:transparent;border-top:1px solid rgba(255,255,255,0.03)}
+.footer-grid{display:grid;grid-template-columns:1fr auto auto;gap:12px}
+.site-footer a{color:var(--muted);text-decoration:none;font-size:14px}
+
+.player-grid{display:grid;grid-template-columns:320px 1fr;gap:14px;padding:20px}
+.videoke-stage{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:12px;padding:16px;border:1px solid rgba(255,255,255,0.03)}
+.video-placeholder{height:220px;background:linear-gradient(90deg, rgba(155,89,255,0.03), rgba(255,73,179,0.03));border-radius:10px;display:flex;align-items:center;justify-content:center;position:relative}
+.stage-overlay{font-size:18px;color:var(--muted)}
+.lyrics-panel{margin-top:12px;background:rgba(0,0,0,0.25);border-radius:10px;padding:12px;height:320px;overflow:auto}
+.lyrics-content p{margin:12px 0;padding:6px 8px;border-radius:6px;font-size:20px;line-height:1.6}
+.lyrics-content p.current{background:linear-gradient(90deg, rgba(155,89,255,0.06), rgba(0,229,255,0.03));text-shadow:0 0 12px rgba(155,89,255,0.08);color:#fff;font-weight:700}
+
+.muted{color:var(--muted);font-size:13px}
+.small .container{padding:10px}
+.panel-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+
+.score-box{font-size:28px;padding:10px;border-radius:8px;background:rgba(255,255,255,0.02);text-align:center}
+
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .library-grid{grid-template-columns:1fr}
+  .player-grid{grid-template-columns:1fr}
+  .header-grid{grid-template-columns:1fr auto}
+  .brand-text h1{display:none}
+}

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Categories — ChaTin Karaoke</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="theme-dark">
+  <header class="site-header small">
+    <div class="container header-grid">
+      <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="logo" class="logo" /><div class="brand-text"><h1>ChaTin Karaoke</h1></div></a>
+      <nav class="main-nav"><a href="songs.html">Songs</a><a href="playlists.html">Playlists</a></nav>
+      <div class="header-actions"><a class="btn" href="songs.html">Browse</a></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>Browse by Category</h2>
+    <div class="categories-grid">
+      <div class="category-card">
+        <h3>Language</h3>
+        <ul id="category-language"></ul>
+      </div>
+      <div class="category-card">
+        <h3>Genre</h3>
+        <ul><li>Pop</li><li>Ballad</li><li>Rock</li><li>Folk</li><li>Classical</li></ul>
+      </div>
+      <div class="category-card">
+        <h3>Mood</h3>
+        <ul><li>Love</li><li>Party</li><li>Emotional</li><li>Chill</li></ul>
+      </div>
+      <div class="category-card">
+        <h3>Era</h3>
+        <ul><li>Classic</li><li>90s</li><li>2000s</li><li>Modern</li></ul>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer small">
+    <div class="container">© ChaTin Karaoke — Demo</div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const ul = document.getElementById('category-language');
+      window.SONG_LANGS.forEach(l => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = 'songs.html#lang-' + l.code;
+        a.textContent = l.label + ' (' + l.code + ')';
+        li.appendChild(a);
+        ul.appendChild(li);
+      });
+    });
+  </script>
+</body>
+</html>

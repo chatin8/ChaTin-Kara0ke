@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Song Request — ChaTin Karaoke</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="theme-dark">
+  <header class="site-header small">
+    <div class="container header-grid">
+      <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="logo" class="logo" /><div class="brand-text"><h1>ChaTin Karaoke</h1></div></a>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>Song Request (Demo)</h2>
+    <div class="panel">
+      <label>Song Title<input id="req-title" /></label>
+      <label>Artist<input id="req-artist" /></label>
+      <label>Language<select id="req-lang"></select></label>
+      <label>Notes<textarea id="req-notes" rows="3"></textarea></label>
+      <div class="request-actions">
+        <button id="btn-generate-qr" class="btn">Generate QR Request</button>
+        <button id="btn-submit-req" class="btn accent">Submit (Demo)</button>
+      </div>
+      <div id="qr-output" class="qr-output"></div>
+      <p class="muted">This is a UI-only demo. Submissions are not sent to any server. Use the QR code to share the request link (mock).</p>
+    </div>
+  </main>
+
+  <footer class="site-footer small">
+    <div class="container">© ChaTin Karaoke — Demo</div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const langSelect = document.getElementById('req-lang');
+      window.SONG_LANGS.forEach(l => {
+        const opt = document.createElement('option');
+        opt.value = l.code; opt.textContent = l.label;
+        langSelect.appendChild(opt);
+      });
+
+      document.getElementById('btn-generate-qr').addEventListener('click', () => {
+        const title = encodeURIComponent(document.getElementById('req-title').value || 'ChaTin Song Request');
+        const artist = encodeURIComponent(document.getElementById('req-artist').value || '');
+        const lang = document.getElementById('req-lang').value || 'US';
+        const url = `${location.origin}${location.pathname}#request?title=${title}&artist=${artist}&lang=${lang}`;
+        const qr = `https://chart.googleapis.com/chart?cht=qr&chs=220x220&chl=${encodeURIComponent(url)}`;
+        document.getElementById('qr-output').innerHTML = '<img alt="QR" src="'+qr+'"/><p class="muted">Scan to open the request URL (demo).</p>';
+      });
+
+      document.getElementById('btn-submit-req').addEventListener('click', () => {
+        alert('Request submitted (demo). This is a UI-only action; no backend is connected.');
+      });
+    });
+  </script>
+</body>
+</html>

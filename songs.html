@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Song Library — ChaTin Karaoke</title>
+  <meta name="description" content="Browse the multilingual ChaTin Karaoke demo song library — search, filter and queue songs for Videoke mode." />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="theme-dark">
+  <header class="site-header small">
+    <div class="container header-grid">
+      <a class="brand" href="index.html">
+        <img src="assets/img/logo.svg" alt="ChaTin Karaoke logo" class="logo" />
+        <div class="brand-text">
+          <h1>ChaTin Karaoke</h1>
+        </div>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="categories.html">Categories</a>
+        <a href="playlists.html">Playlists</a>
+      </nav>
+      <div class="header-actions">
+        <button id="btn-open-queue" class="btn">Queue (0)</button>
+        <button id="btn-open-favs" class="btn">❤️ Favs</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="library-grid">
+      <aside class="sidebar">
+        <div class="panel">
+          <h4>Search & Filters</h4>
+          <input id="search" type="search" placeholder="Search by title or artist" />
+          <label for="filter-language">Language</label>
+          <select id="filter-language"></select>
+          <label for="filter-genre">Genre</label>
+          <select id="filter-genre">
+            <option value="">All</option>
+            <option>Pop</option><option>Ballad</option><option>Rock</option><option>Folk</option><option>Classical</option>
+          </select>
+          <label for="filter-era">Era</label>
+          <select id="filter-era"><option value="">All</option><option>Classic</option><option>90s</option><option>2000s</option><option>Modern</option></select>
+          <label for="sort-by">Sort</label>
+          <select id="sort-by"><option value="az">A–Z</option><option value="popular">Popular</option><option value="new">New</option></select>
+          <button id="btn-reset-filters" class="btn tiny">Reset</button>
+        </div>
+
+        <div class="panel" id="trending">
+          <h4>Trending Now</h4>
+          <ul id="trending-list" class="mini-list"></ul>
+        </div>
+
+        <div class="panel">
+          <h4>Quick Languages</h4>
+          <div id="lang-shortcuts" class="lang-shortcuts"></div>
+        </div>
+      </aside>
+
+      <section class="library-main">
+        <div class="library-header">
+          <h2>Song Library</h2>
+          <div class="library-actions">
+            <a class="btn accent" href="player.html">Open Videoke Mode</a>
+            <button id="btn-random" class="btn">Surprise Me</button>
+          </div>
+        </div>
+
+        <div id="library-list" class="library-list"></div>
+
+        <nav class="pagination" id="pagination"></nav>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer small">
+    <div class="container footer-grid">
+      <div>
+        <h4>ChaTin Karaoke</h4>
+        <p>Demo site — All content is mock or provided for demo purposes.</p>
+      </div>
+      <div>
+        <h5>Resources</h5>
+        <ul>
+          <li><a href="language-support.html">Language Support</a></li>
+          <li><a href="terms-privacy.html">Terms & Privacy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <p><a href="song-request.html">Song Request</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="queue-panel" class="panel slide-panel hidden">
+    <h4>Song Queue</h4>
+    <ul id="queue-list"></ul>
+    <div class="panel-actions">
+      <button id="play-next" class="btn accent">Play Next</button>
+      <button id="clear-queue" class="btn">Clear</button>
+    </div>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

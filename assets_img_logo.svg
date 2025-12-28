@@ -1,0 +1,22 @@
+<!-- Simple neon logo (SVG) -->
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="40" viewBox="0 0 400 100" role="img" aria-label="ChaTin Karaoke logo">
+  <defs>
+    <linearGradient id="g1" x1="0" x2="1">
+      <stop offset="0" stop-color="#9b59ff"/>
+      <stop offset="0.5" stop-color="#00e5ff"/>
+      <stop offset="1" stop-color="#ff49b3"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3.5" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="100%" height="100%" fill="transparent"/>
+  <g filter="url(#glow)">
+    <text x="10" y="68" font-family="Verdana,Segoe UI,Roboto,Arial" font-weight="700" font-size="48" fill="url(#g1)">ChaTin</text>
+    <text x="250" y="68" font-family="Verdana,Segoe UI,Roboto,Arial" font-weight="400" font-size="30" fill="#fff" opacity="0.85">Karaoke</text>
+  </g>
+</svg>
